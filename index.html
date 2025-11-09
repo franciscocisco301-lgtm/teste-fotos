@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfólio Fotográfico - Upload</title>
+  <style>
+    :root{
+      --bg1: #ff5f6d; /* coral */
+      --bg2: #ffc371; /* sunset */
+      --accent: #00d2ff;
+      --card: rgba(255,255,255,0.12);
+      --glass: rgba(255,255,255,0.08);
+      --text: #0f1724;
+      --max-width: 1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg,var(--bg1), var(--bg2));
+      min-height:100vh;color:var(--text);display:flex;align-items:center;justify-content:center;padding:32px;
+    }
+
+    .wrap{width:100%;max-width:var(--max-width);background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));backdrop-filter: blur(6px);border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(15,23,36,0.25)}
+
+    header{display:flex;align-items:center;gap:18px;margin-bottom:16px}
+    .logo{width:72px;height:72px;border-radius:12px;flex:0 0 72px;background:linear-gradient(135deg,var(--accent), #7b2ff7);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:0;color:rgba(15,23,36,0.7)}
+
+    .uploader{margin-top:18px;display:grid;grid-template-columns:1fr 360px;gap:18px}
+
+    .drop-area{background:var(--glass);border-radius:12px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:2px dashed rgba(255,255,255,0.12);min-height:220px;transition:transform .16s ease, border-color .12s ease}
+    .drop-area.highlight{transform:scale(1.02);border-color:rgba(255,255,255,0.28)}
+    .drop-area input{display:none}
+    .btn{background:linear-gradient(90deg,#7b2ff7,#00d2ff);border:none;padding:10px 14px;border-radius:10px;color:white;font-weight:600;cursor:pointer}
+
+    .side{display:flex;flex-direction:column;gap:12px}
+    .info{background:var(--card);padding:12px;border-radius:12px;font-size:14px}
+    .small{font-size:13px;color:rgba(15,23,36,0.6)}
+
+    .gallery{padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));min-height:180px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+    .thumb{position:relative;border-radius:10px;overflow:hidden;background:#111;display:flex;align-items:center;justify-content:center;min-height:110px}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .thumb .actions{position:absolute;right:8px;top:8px;display:flex;gap:8px}
+    .icon-btn{background:rgba(0,0,0,0.45);border:none;padding:6px;border-radius:8px;color:white;cursor:pointer}
+
+    footer{margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+
+    @media(max-width:880px){
+      .uploader{grid-template-columns:1fr}
+      .side{order:2}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <header>
+      <div class="logo">Foto</div>
+      <div>
+        <h1>Portfólio Fotográfico</h1>
+        <p class="lead">Site simples para visualizar e organizar fotos — upload local com preview. Ideal para hospedar no GitHub Pages.</p>
+      </div>
+    </header>
+
+    <div class="uploader">
+      <section>
+        <label class="drop-area" id="drop-area">
+          <strong>Arraste e solte suas fotos aqui</strong>
+          <span class="small">ou</span>
+          <button class="btn" id="browse">Selecionar arquivos</button>
+          <input type="file" id="fileElem" accept="image/*" multiple>
+          <p class="small" style="margin-top:10px">Limite recomendado: 5MB por imagem. As imagens são salvas localmente no navegador (localStorage) — não são enviadas para servidor.</p>
+        </label>
+
+        <div class="gallery" aria-live="polite" id="gallery">
+          <div class="small">Nenhuma foto enviada ainda.</div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <div class="info">
+          <div><strong id="count">0</strong> fotos carregadas</div>
+          <div class="small">Clique no ícone de olho para visualizar em tamanho maior. Clique no ícone da lixeira para remover.</div>
+        </div>
+
+        <div class="info">
+          <div><strong>Exportar / Importar</strong></div>
+          <div class="small">Você pode exportar a galeria como um arquivo .json (contém as imagens em base64) ou importar para restaurar.</div>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <button class="btn" id="export">Exportar</button>
+            <button class="btn" id="import">Importar</button>
+            <input type="file" id="importFile" accept="application/json" style="display:none">
+          </div>
+        </div>
+
+        <div class="info">
+          <strong>Dicas de deploy</strong>
+          <div class="small">1) Crie um repositório no GitHub e envie este arquivo (index.html). 2) Ative o GitHub Pages nas configurações (branch main / root). 3) Pronto — seu site ficará disponível como página estática.</div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <div class="small">Design vibrante • Fácil e rápido</div>
+      <div class="small">Sugestões: usar um backend (Firebase / Supabase) para armazenar imagens permanentemente</div>
+    </footer>
+  </div>
+
+  <dialog id="previewDialog" style="border-radius:10px;padding:0;border:none;overflow:hidden">
+    <img id="previewImage" alt="preview" style="max-width:90vw;max-height:90vh;display:block">
+  </dialog>
+
+  <script>
+    // App simples: guarda imagens como dataURL em localStorage (atenção a limites de tamanho/quota).
+    const dropArea = document.getElementById('drop-area');
+    const fileElem = document.getElementById('fileElem');
+    const gallery = document.getElementById('gallery');
+    const countEl = document.getElementById('count');
+    const browse = document.getElementById('browse');
+    const exportBtn = document.getElementById('export');
+    const importBtn = document.getElementById('import');
+    const importFile = document.getElementById('importFile');
+    const previewDialog = document.getElementById('previewDialog');
+    const previewImage = document.getElementById('previewImage');
+
+    const STORAGE_KEY = 'foto_galeria_v1';
+
+    let images = loadFromStorage();
+    renderGallery();
+
+    browse.addEventListener('click', ()=>fileElem.click());
+    fileElem.addEventListener('change', (e)=>handleFiles(e.target.files));
+
+    ['dragenter','dragover','dragleave','drop'].forEach(eventName=>{
+      dropArea.addEventListener(eventName, preventDefaults, false)
+    });
+
+    function preventDefaults(e){e.preventDefault();e.stopPropagation();}
+
+    ['dragenter','dragover'].forEach(ev=>{
+      dropArea.addEventListener(ev, ()=>dropArea.classList.add('highlight'))
+    });
+    ['dragleave','drop'].forEach(ev=>{
+      dropArea.addEventListener(ev, ()=>dropArea.classList.remove('highlight'))
+    });
+
+    dropArea.addEventListener('drop', (e)=>{
+      const dt = e.dataTransfer; const files = dt.files; handleFiles(files);
+    });
+
+    function handleFiles(files){
+      const arr = [...files];
+      arr.forEach(file=>{
+        if(!file.type.startsWith('image/')) return;
+        if(file.size > 6 * 1024 * 1024){ alert('Arquivo muito grande: ' + file.name + '. Recomendado até 6 MB.'); return }
+        const reader = new FileReader();
+        reader.onload = (ev)=>{
+          images.unshift({id:Date.now()+Math.random(), name:file.name, data:ev.target.result});
+          saveToStorage(); renderGallery();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderGallery(){
+      gallery.innerHTML='';
+      if(images.length===0){ gallery.innerHTML='<div class="small">Nenhuma foto enviada ainda.</div>'; countEl.textContent=0; return }
+      const grid = document.createElement('div'); grid.className='grid';
+      images.forEach(img=>{
+        const card = document.createElement('figure'); card.className='thumb';
+        const i = document.createElement('img'); i.src = img.data; i.alt = img.name;
+        const actions = document.createElement('div'); actions.className='actions';
+        const view = document.createElement('button'); view.className='icon-btn'; view.title='Visualizar'; view.innerHTML='👁️';
+        view.addEventListener('click', ()=>{ previewImage.src = img.data; previewDialog.showModal(); });
+        const del = document.createElement('button'); del.className='icon-btn'; del.title='Remover'; del.innerHTML='🗑️';
+        del.addEventListener('click', ()=>{ if(confirm('Remover esta foto?')){ images = images.filter(x=>x.id!==img.id); saveToStorage(); renderGallery(); }});
+        actions.appendChild(view); actions.appendChild(del);
+        card.appendChild(i); card.appendChild(actions); grid.appendChild(card);
+      });
+      gallery.appendChild(grid);
+      countEl.textContent = images.length;
+    }
+
+    exportBtn.addEventListener('click', ()=>{
+      if(images.length===0){ alert('Nenhuma imagem para exportar.'); return }
+      const blob = new Blob([JSON.stringify(images)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'galeria-fotos.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    importBtn.addEventListener('click', ()=>importFile.click());
+    importFile.addEventListener('change', ()=>{
+      const f = importFile.files[0]; if(!f) return; const r = new FileReader(); r.onload = (e)=>{
+        try{ const parsed = JSON.parse(e.target.result); if(Array.isArray(parsed)){ images = parsed.concat(images); saveToStorage(); renderGallery(); alert('Importação concluída.'); } else alert('Arquivo inválido.'); }
+        catch(err){ alert('Erro ao importar: ' + err.message) }
+      }; r.readAsText(f);
+    });
+
+    previewDialog.addEventListener('click', (e)=>{ // fechar ao clicar fora
+      if(e.target===previewDialog) previewDialog.close();
+    });
+
+    function saveToStorage(){
+      try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(images)); }
+      catch(e){ alert('Erro ao salvar localmente. Você atingiu o limite de armazenamento do navegador. Considere reduzir o tamanho das imagens.'); }
+    }
+    function loadFromStorage(){
+      try{ const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : []; } catch(e){ return []; }
+    }
+
+    // Pequenas melhorias: teclado Esc fecha preview
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && previewDialog.open) previewDialog.close(); });
+
+  </script>
+</body>
+</html>
